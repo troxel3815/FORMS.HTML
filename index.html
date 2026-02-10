@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Employee Information Form</title>
+</head>
+<body>
+
+    <h1>Company Employee Information Form</h1>
+    <p>Please fill out all required fields marked with </p>
+
+    <form method="post" action="#">
+
+        <!-- Section 1: Personal Information -->
+        <fieldset>
+            <legend>Personal Information</legend>
+            
+            <label for="full_name">Full Name: </label><br>
+            <input type="text" id="full_name" name="full_name" required minlength="2" maxlength="100"><br><br>
+            
+            <label for="email">Email Address: </label><br>
+            <input type="email" id="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"><br><br>
+            
+            <label for="phone">Phone Number: </label><br>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10,15}"><br>
+            <small>Format: 10-15 digits only</small><br><br>
+            
+        </fieldset>
+
+        <!-- Section 2: Company Information -->
+        <fieldset>
+            <legend>Company Information</legend>
+            
+            <label for="company_name">Company Name: </label><br>
+            <input type="text" id="company_name" name="company_name" required minlength="2" maxlength="100"><br><br>
+            
+            <label for="company_website">Company Website: </label><br>
+            <input type="url" id="company_website" name="company_website" required pattern="https?:\/\/[^\s$.?#].[^\s]*$"><br>
+            <small>Format: http:// or https://</small><br><br>
+            
+            <label for="company_size">Company Size: </label><br>
+            <select id="company_size" name="company_size" required>
+                <option value="">Select Size</option>
+                <option value="1-10">1-10 employees</option>
+                <option value="11-50">11-50 employees</option>
+                <option value="51-200">51-200 employees</option>
+                <option value="201-500">201-500 employees</option>
+                <option value="501-1000">501-1000 employees</option>
+                <option value="1001+">1001+ employees</option>
+            </select><br><br>
+            
+            <label for="industry">Industry: </label><br>
+            <input type="text" id="industry" name="industry" required minlength="2" maxlength="50"><br>
+            <small>e.g., Technology, Healthcare, Finance, etc.</small><br><br>
+            
+        </fieldset>
+
+        <!-- Section 3: Service Request -->
+        <fieldset>
+            <legend>Service Request</legend>
+            
+            <p>Service Type: </p>
+            <input type="radio" id="consulting" name="service_type" value="consulting" required>
+            <label for="consulting">Consulting</label><br>
+            
+            <input type="radio" id="training" name="service_type" value="training">
+            <label for="training">Training</label><br>
+            
+            <input type="radio" id="support" name="service_type" value="support">
+            <label for="support">Technical Support</label><br>
+            
+            <input type="radio" id="development" name="service_type" value="development">
+            <label for="development">Development</label><br>
+            
+            <input type="radio" id="other_service" name="service_type" value="other">
+            <label for="other_service">Other</label><br><br>
+            
+            <p>Preferred Contact Method: </p>
+            <input type="checkbox" id="contact_email" name="contact_method[]" value="email" required>
+            <label for="contact_email">Email</label><br>
+            
+            <input type="checkbox" id="contact_phone" name="contact_method[]" value="phone">
+            <label for="contact_phone">Phone</label><br>
+            
+            <input type="checkbox" id="contact_sms" name="contact_method[]" value="sms">
+            <label for="contact_sms">SMS</label><br>
+            
+            <input type="checkbox" id="contact_video" name="contact_method[]" value="video">
+            <label for="contact_video">Video Call</label><br><br>
+            
+            <label for="appointment_date">Appointment Date: </label><br>
+            <input type="date" id="appointment_date" name="appointment_date" required min="2024-01-01"><br><br>
+            
+            <label for="appointment_time">Appointment Time:</label><br>
+            <input type="time" id="appointment_time" name="appointment_time" required><br><br>
+            
+            <label for="budget_range">Budget Range: </label><br>
+            <input type="range" id="budget_range" name="budget_range" min="1000" max="100000" step="1000" value="5000" required>
+            <output for="budget_range" id="budget_output">
+            </output><br>
+            <small>Range: $1000 - $100,000</small><br><br>
+            
+        </fieldset>
+
+        <!-- Section 4: Message and Agreement -->
+        <fieldset>
+            <legend>Message and Agreement</legend>
+            
+            <label for="additional_info">Additional Information:</label><br>
+            <textarea id="additional_info" name="additional_info" rows="5" cols="50" maxlength="1000"></textarea><br>
+            <small>Maximum 1000 characters</small><br><br>
+            
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the Terms and Conditions *</label><br><br>
+            
+            <input type="checkbox" id="privacy" name="privacy" required>
+            <label for="privacy">I have read and agree to the Privacy Policy *</label><br><br>
+            
+        </fieldset>
+
+        <!-- Form Buttons -->
+        <input type="submit" value="Submit Form">
+        <input type="reset" value="Reset Form">
+
+    </form>
+
+    <script>
+        // Budget range display update
+        document.getElementById('budget_range').addEventListener('input', function() {
+            document.getElementById('budget_output').value = '$' + this.value;
+        });
+        
+        // Add required attribute to checkboxes for validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const checkboxes = document.querySelectorAll('input[name="contact_method[]"]');
+            let checked = false;
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) checked = true;
+            });
+            if (!checked) {
+                e.preventDefault();
+                alert('Please select at least one preferred contact method.');
+            }
+        });
+    </script>
+
+</body>
+</html>
